@@ -83,7 +83,7 @@ Neon held: 9 of 10 connections were dropped when the compute suspended. The 10th
   - Hybrid: its sandbox was `paused` in floo's sandbox list just before the try. That state shows 10–15 s after a query, so it may not separate a frozen machine from one written to disk.
   - Neon: `pg_postmaster_start_time()`, read after the timed query, had changed since the previous try (the compute restarted).
 - **Clients.**
-  - Laptop on home broadband. TCP connect p50 was 25 ms to db.getfloo.com and 27 ms to Neon (17–34 ms); Neon over IPv6, hybrid over IPv4.
+  - Laptop, off-cloud. TCP connect p50 was 25 ms to db.getfloo.com and 27 ms to Neon (17–34 ms); Neon over IPv6, hybrid over IPv4.
   - In-region: a floo sandbox (1 vCPU) in GCP us-east4, so next to the hybrid database and cross-cloud to Neon. TCP connect was 1–3 ms to hybrid and 4–6 ms to Neon. Each try ran inside it via `floo sandboxes exec`, and timing was taken inside the sandbox.
 - **Statistics.** Nearest-rank percentiles; with n ≤ 20, p95 is the max or next to it. No try errored except the Neon held drops. Idle was checked on wall and monotonic clocks, and no client sleep happened.
 - **Disclosure.** floo built and runs the hybrid engine and also resells Neon as its default engine. This bench was run by floo.
